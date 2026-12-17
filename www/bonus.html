@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+	<meta charset="utf-8" />
+	<meta content="width=device-width, initial-scale=1" name="viewport" />
+	<meta content="Meowcade — a tiny cat playdate club, powered by a C++98 Webserv." name="description" />
+	<meta content="#fffaf0" name="theme-color" />
+	<title>Bonus Lab | Meowcade</title>
+	<link href="style.css" rel="stylesheet" />
+</head>
+
+<body>
+	<div class="announcement">WELCOME TO THE MEOWCADE CAT CLUB <span>✳</span> PLAYDATES FOR LITTLE PAWS</div>
+	<div class="site-container">
+		<header class="site-header">
+			<a aria-label="Meowcade homepage" class="brand" href="index.html">
+				<span class="brand-icon"><svg aria-hidden="true" viewBox="0 0 38 29">
+						<path d="M7 12 Q10 18 14 12 M24 12 Q28 18 31 12" fill="none" stroke="#372d42"
+							stroke-linecap="round" stroke-width="3"></path>
+						<path d="M17 20 L21 20 L19 23Z" fill="#372d42"></path>
+						<path d="M19 23 Q14 29 11 23 M19 23 Q24 29 27 23" fill="none" stroke="#372d42" stroke-width="2">
+						</path>
+					</svg></span>
+				<span><span class="brand-name">meow<i>cade</i>.</span><span class="brand-sub">check in · play · purr ·
+						home</span></span>
+			</a>
+			<nav aria-label="Main navigation">
+				<ul class="nav-list">
+					<li><a href="index.html">Home</a></li>
+					<li><a href="cats.html">Meet the Cats</a></li>
+					<li><a href="games.html">Play Zone</a></li>
+					<li><a href="experiments.html">Experiments</a></li>
+					<li><a aria-current="page" class="nav-bonus" href="bonus.html">✦ BONUS LAB</a></li>
+				</ul>
+			</nav>
+		</header>
+	</div>
+	<main class="site-container">
+		<section class="page-hero bonus-hero">
+			<div><span class="eyebrow">BONUS SHOWCASE</span>
+				<h1>Bonus Surprise!</h1>
+				<p>Two bonus features, one playroom. Since you have a good kitty, you unlocked our bonus features!</p>
+			</div>
+			<div class="page-hero-art bonus-hero-art"><img alt="Pixel-art cat enjoying the bonus lab"
+					class="pixel-sprite pixel-hero" decoding="async" height="220" src="/images/luna.png" width="220" />
+			</div>
+		</section>
+		<noscript><p class="note-panel">Enable JavaScript to run the live tests on this page. All session state is managed by Webserv, not JavaScript.</p></noscript>
+		<section id="sessions" class="bonus-card bonus-section" aria-labelledby="session-heading">
+			<div class="bonus-card-top pink">
+				<div class="bonus-heading"><span class="bonus-number">01</span><h2 id="session-heading">Cookies + Sessions</h2></div>
+				<p>Record your visits here! We will remember your cat's progress using our C++98 session manager. <br> Don't forget to join our cookies baking class too!</p>
+			</div>
+			<div class="bonus-inner bonus-live-grid">
+				<article class="bonus-live-panel">
+					<span class="section-kicker">LIVE C++ SESSION</span>
+					<div class="backend-route"><b>GET / POST</b> /session</div>
+					<div class="bonus-counter-box">
+						<div><h3>Days with your cat</h3><p>Spend more time with your cat!</p></div>
+						<div class="bonus-counter"><output id="visit-count" aria-live="polite">—</output><span>COUNTS</span></div>
+					</div>
+					<div class="bonus-controls" id="session-controls">
+						<button class="btn btn-primary" type="button" data-session="increment" disabled>Record visit</button>
+						<button class="btn btn-secondary" type="button" data-session="refresh">Refresh session</button>
+						<button class="btn btn-secondary" type="button" data-session="logout" disabled>Bye bye!</button>
+					</div>
+					<p class="bonus-status" id="session-status" role="status">Connecting to /session…</p>
+					<details class="bonus-details"><summary>Security check: invalid CSRF token</summary>
+						<p>Send a POST with an invalid token. The server should reject it with HTTP 403 without increasing the counter.</p>
+						<button class="btn btn-secondary" type="button" data-session="invalid" disabled>Test invalid CSRF</button>
+					</details>
+					<p class="bonus-help">Open a private browser window to test session isolation. Logout invalidates the old session; the following GET starts a new session at zero.</p>
+				</article>
+				<article class="bonus-live-panel">
+					<span class="section-kicker">JOIN OUR SPECIAL COOKIE CLASS!</span>
+					<div class="backend-route"><b>GET</b> /cgi/cookies_bouns.py</div>
+					<h3>Make cookies together with your cat!</h3>
+					<p>We keep track of your cookie-making progress!</p>
+					<button class="btn btn-mint" type="button" id="run-cookies">Bake cookies</button>
+					<p class="bonus-status" id="cookie-status" role="status">Ready to test.</p>
+					<div class="bonus-output-label">Browser cookies</div>
+					<pre class="bonus-output bonus-cookie-output" id="cookie-values">Reading browser cookies…</pre>
+					<div class="bonus-output-label">Actual CGI response body</div>
+					<pre class="bonus-output" id="cookie-output">Run the cookie CGI to see its output.</pre>
+				</article>
+				<div class="bonus-inspect">
+					<h3>What to verify in DevTools</h3>
+					<p>In <strong>Network</strong>, enable Preserve log and inspect <code>/session</code>: the first GET sets <code>webserv_sid</code> with Path=/session, Max-Age=1800, HttpOnly and SameSite=Lax. POST sends the cookie and a CSRF token; a successful action returns 303. Logout sends Max-Age=0 before the next GET. For the cookie CGI, inspect both Set-Cookie headers, then rerun to see the Cookie request header. These headers cannot be read directly by browser JavaScript.</p>
+				</div>
+			</div>
+		</section>
+		<section id="cgi-types" class="bonus-card bonus-section" aria-labelledby="cgi-heading">
+			<div class="bonus-card-top mint">
+				<div class="bonus-heading"><span class="bonus-number">02</span><h2 id="cgi-heading">Multiple CGI Types</h2></div>
+				<p>One Webserv, two interpreters. Run the existing scripts here and compare their actual HTTP responses without leaving the Bonus Lab.</p>
+			</div>
+			<div class="bonus-inner bonus-live-grid">
+				<article class="bonus-live-panel">
+					<div class="bonus-language"><span class="interpreter-badge">.py</span><div><h3>Python playroom</h3><code>cgi .py /usr/bin/python3;</code></div></div>
+					<div class="backend-route"><b>GET</b> /cgi/hello.py</div>
+					<div class="bonus-controls"><button class="btn btn-mint" type="button" id="run-python">Run Python CGI</button></div>
+					<p class="bonus-status" id="python-status" role="status">Ready to test.</p>
+					<div class="bonus-output-label">Actual response body</div>
+					<pre class="bonus-output" id="python-output">Python output will appear here.</pre>
+				</article>
+				<article class="bonus-live-panel">
+					<div class="bonus-language"><span class="interpreter-badge bonus-php-badge">.php</span><div><h3>PHP corner</h3><code>cgi .php /usr/bin/php-cgi;</code></div></div>
+					<div class="backend-route"><b>GET</b> /cgi/hello_bonus.php</div>
+					<div class="bonus-controls"><button class="btn btn-primary" type="button" id="run-php">Run PHP CGI</button><button class="btn btn-secondary" type="button" id="run-redirect">Test PHP redirect</button></div>
+					<p class="bonus-status" id="php-status" role="status">Ready to test.</p>
+					<div class="bonus-output-label">Actual response body</div>
+					<pre class="bonus-output" id="php-output">PHP output will appear here.</pre>
+				</article>
+				<div class="bonus-inspect"><h3>What to verify in DevTools</h3><p>Run Python and PHP independently or click both while requests are in progress. Webserv chooses the interpreter by extension and returns its output. Test PHP redirect requests in Network to see the intermediate status and Location. PHP needs a working <code>php-cgi</code> executable. These are live GET demonstrations; use your tester for CGI POST and non-blocking stress tests.</p></div>
+			</div>
+		</section>
+	</main>
+	<footer class="site-footer">
+		<div class="site-container footer-inner"><span>© 2026 MEOWCADE · MADE WITH CATS &amp;
+				C++98</span><span>LIVE HTTP DEMOS · <a href="bonus.html">42 WEBSERV BONUS LAB</a></span></div>
+	</footer>
+	<script>
+	(function () {
+		"use strict";
+		const byId = id => document.getElementById(id);
+		const sessionButtons = Array.from(document.querySelectorAll('[data-session]'));
+		let csrf = "";
+		let sessionBusy = false;
+
+		function setSessionButtons() {
+			sessionButtons.forEach(button => {
+				button.disabled = sessionBusy || (button.dataset.session !== 'refresh' && !csrf);
+			});
+		}
+
+		function responseInfo(response) {
+			const url = new URL(response.url, window.location.href);
+			return 'HTTP ' + response.status + (response.statusText ? ' ' + response.statusText : '') +
+				(response.redirected ? ' · followed redirect to ' + url.pathname + url.search : '');
+		}
+
+		// Reuse the existing C++ HTML response, not a simulated counter.
+		function readSessionPage(body) {
+			const page = new DOMParser().parseFromString(body, 'text/html');
+			const form = page.querySelector('form[action="/session"]');
+			const field = form && form.querySelector('input[name="csrf"]');
+			const counter = Array.from(page.querySelectorAll('p')).map(p => p.textContent.trim())
+				.map(text => /^Visit count:\s*(\d+)$/.exec(text)).find(match => match);
+			if (!field || !/^[0-9a-f]{64}$/.test(field.value) || !counter)
+				throw new Error('Unexpected session response. Check the /session endpoint.');
+			csrf = field.value;
+			byId('visit-count').textContent = counter[1];
+		}
+
+		async function runSession(action) {
+			if (sessionBusy || (action !== 'refresh' && !csrf)) return;
+			sessionBusy = true;
+			setSessionButtons();
+			const status = byId('session-status');
+			const method = action === 'refresh' ? 'GET' : 'POST';
+			status.textContent = method + ' /session · sending…';
+			try {
+				const options = { method, credentials: 'same-origin', cache: 'no-store' };
+				if (method === 'POST') {
+					options.body = new URLSearchParams({
+						action: action === 'invalid' ? 'increment' : action,
+						csrf: action === 'invalid' ? 'invalid' : csrf
+					});
+				}
+				const response = await fetch('/session', options);
+				const body = await response.text();
+				const info = method + ' /session · ' + responseInfo(response);
+				if (action === 'invalid' && response.status === 403) {
+					status.textContent = info + ' · CSRF request rejected.';
+					return;
+				}
+				if (!response.ok) throw new Error(responseInfo(response));
+				readSessionPage(body);
+				if (action === 'invalid') status.textContent = info + ' · Unexpected: invalid CSRF was not rejected.';
+				else if (action === 'logout') status.textContent = info + ' · Logout completed; current counter is from the following GET.';
+				else status.textContent = info;
+			} catch (error) {
+				csrf = '';
+				byId('visit-count').textContent = '—';
+				status.textContent = method + ' /session · ' + error.message + ' Use Refresh session to reconnect.';
+			} finally {
+				sessionBusy = false;
+				setSessionButtons();
+			}
+		}
+
+		function showCookies() {
+			const cookies = document.cookie.split(';').map(item => item.trim())
+				.filter(item => /^(user|cat|cookie)=/.test(item));
+			byId('cookie-values').textContent = cookies.length ? cookies.join('\n') : 'No user/cat/cookie cookies visible yet.';
+		}
+
+		// Show actual CGI output as text: never execute or inject returned markup.
+		async function runCgi(path, panel, buttons) {
+			const status = byId(panel + '-status');
+			const output = byId(panel + '-output');
+			buttons.forEach(button => button.disabled = true);
+			status.textContent = 'GET ' + path + ' · sending…';
+			output.textContent = 'Waiting for response…';
+			try {
+				const response = await fetch(path, { credentials: 'same-origin', cache: 'no-store' });
+				const body = await response.text();
+				status.textContent = 'GET ' + path + ' · ' + responseInfo(response) +
+					' · ' + (response.headers.get('Content-Type') || 'No Content-Type');
+				output.textContent = body || '(Empty response body)';
+			} catch (error) {
+				status.textContent = 'GET ' + path + ' · Request failed: ' + error.message;
+				output.textContent = 'No response body available.';
+			} finally {
+				if (panel === 'cookie') showCookies();
+				buttons.forEach(button => button.disabled = false);
+			}
+		}
+
+		sessionButtons.forEach(button => button.addEventListener('click', () => runSession(button.dataset.session)));
+		const cookieButton = byId('run-cookies');
+		const pythonButton = byId('run-python');
+		const phpButtons = [byId('run-php'), byId('run-redirect')];
+		cookieButton.addEventListener('click', () => runCgi('/cgi/cookies_bouns.py', 'cookie', [cookieButton]));
+		pythonButton.addEventListener('click', () => runCgi('/cgi/hello.py', 'python', [pythonButton]));
+		phpButtons[0].addEventListener('click', () => runCgi('/cgi/hello_bonus.php', 'php', phpButtons));
+		phpButtons[1].addEventListener('click', () => runCgi('/cgi/redirect_bonus.php', 'php', phpButtons));
+		showCookies();
+		runSession('refresh');
+	})();
+	</script>
+</body>
+
+</html>

@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+	<meta charset="utf-8" />
+	<meta content="width=device-width, initial-scale=1" name="viewport" />
+	<meta content="Meowcade — a tiny cat playdate club, powered by a C++98 Webserv." name="description" />
+	<meta content="#fffaf0" name="theme-color" />
+	<title>Experiments | Meowcade</title>
+	<link href="style.css" rel="stylesheet" />
+</head>
+
+<body>
+	<div class="announcement">WELCOME TO THE MEOWCADE CAT CLUB <span>✳</span> PLAYDATES FOR LITTLE PAWS</div>
+	<div class="site-container">
+		<header class="site-header">
+			<a aria-label="Meowcade homepage" class="brand" href="index.html">
+				<span class="brand-icon"><svg aria-hidden="true" viewbox="0 0 38 29">
+						<path d="M7 12 Q10 18 14 12 M24 12 Q28 18 31 12" fill="none" stroke="#372d42"
+							stroke-linecap="round" stroke-width="3"></path>
+						<path d="M17 20 L21 20 L19 23Z" fill="#372d42"></path>
+						<path d="M19 23 Q14 29 11 23 M19 23 Q24 29 27 23" fill="none" stroke="#372d42" stroke-width="2">
+						</path>
+					</svg></span>
+				<span><span class="brand-name">meow<i>cade</i>.</span><span class="brand-sub">check in · play · purr ·
+						home</span></span>
+			</a>
+			<nav aria-label="Main navigation">
+				<ul class="nav-list">
+					<li><a href="index.html">Home</a></li>
+					<li><a href="cats.html">Meet the Cats</a></li>
+					<li><a href="games.html">Play Zone</a></li>
+					<li><a aria-current="page" href="experiments.html">Experiments</a></li>
+					<li><a class="nav-bonus" href="bonus.html">✦ BONUS LAB</a></li>
+				</ul>
+			</nav>
+		</header>
+	</div>
+	<main class="site-container">
+		<section aria-labelledby="exp-title" class="page-hero lavender-hero experiments-hero">
+			<div>
+				<span class="eyebrow">WEBSERV PLAYGROUND / MANDATORY DEMOS</span>
+				<h1 id="exp-title">Welcome to the Experiment Lab!</h1>
+				<p>Meowcade has more than cute cats. Explore the file inventory, test a restricted room, and visit the
+					Abandoned Zone full of custom error pages.</p>
+				<div class="action-row"><a class="btn btn-primary" href="#inventory">Explore Inventory ↗</a><a
+						class="btn btn-secondary" href="#abandoned-zone">Abandoned Zone ↗</a></div>
+			</div>
+			<div class="page-hero-art experiments-art">
+				<img alt="Scientist cat in pixel-art style" class="pixel-sprite pixel-hero" decoding="async"
+					height="220" src="/images/ash.png" width="220" />
+			</div>
+		</section>
+		<div class="static-notice"><strong>LIVE SERVER EXHIBIT:</strong> The routes below work when you launch Webserv
+			on port 8080. Abandoned Zone cards will return actual error HTTP statuses after you add the small
+			/error-demo route to C++ and configuration.</div>
+		<section aria-labelledby="inventory-title" class="section experiments-section" id="inventory">
+			<div class="section-heading">
+				<div><span class="section-kicker">EXPERIMENT 01 / FILE DIRECTORY LISTING</span>
+					<h2 id="inventory-title">Inventory &amp; robot workshop.</h2>
+				</div>
+				<p>A real directory listing, plus a robot demo and a robot profile stored in the same folder.</p>
+			</div>
+			<div class="experiment-grid">
+				<article class="experiment-card tint-mint"><span aria-hidden="true"
+						class="experiment-icon">📦</span><span class="tag tag-mint">GET /browse/</span>
+					<h3>Inventory</h3>
+					<p>Since you are so curious, I'll show you what's in our inventory this time.</p><a
+						class="btn btn-mint" href="/browse/">Go ahead if you prepared mentally ↗</a>
+				</article>
+				<article class="experiment-card tint-pink"><span aria-hidden="true"
+						class="experiment-icon">🔧</span><span class="tag tag-pink">HTML DEMO</span>
+					<h3>???????????????</h3>
+					<p>Find out what we are experimenting with in the browse folder.</p><a class="btn btn-primary"
+						href="/browse/robot.html">Reveal Now ↗</a>
+				</article>
+				<article class="experiment-card tint-yellow"><span aria-hidden="true"
+						class="experiment-icon">🧠</span><span class="tag tag-yellow">STATIC HTML</span>
+					<h3>Mastermind Who</h3>
+					<p>Wait, who are behind this whole thing?</p><a class="btn btn-secondary"
+						href="/browse/profile.html">Open Profile ↗ Are you sure?</a>
+				</article>
+			</div>
+		</section>
+		<section aria-labelledby="restricted-title" class="section experiments-section" id="restricted">
+			<div class="section-heading">
+				<div><span class="section-kicker">EXPERIMENT 02 / FILE PERMISSIONS</span>
+					<h2 id="restricted-title">Restricted Area.</h2>
+				</div>
+				<p>One locked little room. No curious paws allowed!</p>
+			</div>
+			<div class="restricted-panel">
+				<div aria-hidden="true" class="restricted-illustration">🚫<span>KEEP OUT</span></div>
+				<div class="restricted-content"><span class="tag tag-pink">EXPECTED: 403 WHEN FILE IS UNREADABLE</span>
+					<h3>Can you read the secret note?</h3>
+					<p>Try opening <code>/private/secret.txt</code>. The result demonstrates permission enforcement:
+						when the file cannot be read, Webserv replies with HTTP 403.</p><a class="btn btn-primary"
+						href="/private/secret.txt">Enter Restricted Area ↗</a>
+					<p class="tiny-muted">For this demonstration, run Webserv as a normal user and set
+						<code>chmod 000 www/private/secret.txt</code>. Directory listing being disabled <strong>does
+							not</strong> protect a readable file.
+					</p>
+				</div>
+			</div>
+		</section>
+		<section aria-labelledby="abandoned-title" class="section experiments-section" id="abandoned-zone">
+			<div class="section-heading">
+				<div><span class="section-kicker">EXPERIMENT 03 / CUSTOM ERROR PAGES</span>
+					<h2 id="abandoned-title">The Abandoned Zone.</h2>
+				</div>
+				<p>Try real request failures, and see Webserv return the correct status and custom error illustration.
+				</p>
+			</div>
+			<div class="error-intro">
+				<strong>Real HTTP errors — no forced status codes</strong>
+				<p>The clickable cards trigger Webserv’s actual validation, routing, file permissions, upload rules, and
+					CGI error handling. Other HTTP errors need terminal requests or a genuine server failure, so their
+					cards show instructions rather than pretend to trigger them.</p>
+			</div>
+			<div class="abandoned-grid">
+				<form action="/uploads" class="abandoned-card" enctype="multipart/form-data" method="post">
+					<span class="abandoned-code">400</span>
+					<strong>Bad Request</strong>
+					<span class="tiny-muted" style="font-size:.7rem;line-height:1.45">The upload form deliberately omits
+						its required file field.</span>
+					<input name="not_a_file" type="hidden" value="cat" />
+					<button class="abandoned-action"
+						style="border:0;background:transparent;padding:0;cursor:pointer;text-align:left"
+						type="submit">Bad multipart
+						upload ↗</button>
+				</form>
+				<a aria-label="Trigger HTTP 403: Forbidden" class="abandoned-card" href="/private/secret.txt">
+					<span class="abandoned-code">403</span>
+					<strong>Forbidden</strong>
+					<span class="tiny-muted" style="font-size:.7rem;line-height:1.45">Requires the secret file to be
+						unreadable by the Webserv process.</span>
+					<span class="abandoned-action">Try restricted file ↗</span>
+				</a>
+				<a aria-label="Trigger HTTP 404: Not Found" class="abandoned-card" href="/missing-meowcade-cat">
+					<span class="abandoned-code">404</span>
+					<strong>Not Found</strong>
+					<span class="tiny-muted" style="font-size:.7rem;line-height:1.45">Webserv searches for a file that
+						does not exist.</span>
+					<span class="abandoned-action">Visit missing page ↗</span>
+				</a>
+				<form action="/cats.html" class="abandoned-card" method="post">
+					<span class="abandoned-code">405</span>
+					<strong>Method Not Allowed</strong>
+					<span class="tiny-muted" style="font-size:.7rem;line-height:1.45">The Cats page only permits
+						GET.</span>
+					<input name="demo" type="hidden" value="meowcade" />
+					<button class="abandoned-action"
+						style="border:0;background:transparent;padding:0;cursor:pointer;text-align:left"
+						type="submit">Send POST to
+						Cats ↗</button>
+				</form>
+				<div class="abandoned-card">
+					<span class="abandoned-code">408</span>
+					<strong>Request Timeout</strong>
+					<span class="tiny-muted" style="font-size:.7rem;line-height:1.45">Leave an HTTP request incomplete
+						until the 6-second timeout.</span>
+					<span class="abandoned-action">Terminal test ↓</span>
+				</div>
+				<form action="/uploads/meowcade_conflict_demo.txt" class="abandoned-card" method="post">
+					<span class="abandoned-code">409</span>
+					<strong>Conflict</strong>
+					<span class="tiny-muted" style="font-size:.7rem;line-height:1.45">First click creates a small file
+						(201); second click conflicts (409).</span>
+					<input name="demo" type="hidden" value="meowcade" />
+					<button class="abandoned-action"
+						style="border:0;background:transparent;padding:0;cursor:pointer;text-align:left"
+						type="submit">Upload twice
+						↗</button>
+				</form>
+				<form action="/session" class="abandoned-card" enctype="multipart/form-data" method="post">
+					<span class="abandoned-code">413</span>
+					<strong>Payload Too Large</strong>
+					<span class="tiny-muted" style="font-size:.7rem;line-height:1.45">Select a file larger than 2 KB;
+						this route has a 2 KB request-body limit.</span>
+					<input aria-label="Select a file larger than 2 kilobytes" name="file" required=""
+						style="width:100%;max-width:100%;font-size:.7rem" type="file" />
+					<button class="abandoned-action"
+						style="border:0;background:transparent;padding:0;cursor:pointer;text-align:left"
+						type="submit">Submit for 413
+						↗</button>
+				</form>
+				<div class="abandoned-card">
+					<span class="abandoned-code">500</span>
+					<strong>Internal Server Error</strong>
+					<span class="tiny-muted" style="font-size:.7rem;line-height:1.45">Only occurs if server-side
+						processing actually fails; no safe one-click test.</span>
+					<span class="abandoned-action">Test through server failure ↓</span>
+				</div>
+				<div class="abandoned-card">
+					<span class="abandoned-code">501</span>
+					<strong>Not Implemented</strong>
+					<span class="tiny-muted" style="font-size:.7rem;line-height:1.45">Send an unsupported HTTP method
+						such as OPTIONS.</span>
+					<span class="abandoned-action">Terminal test ↓</span>
+				</div>
+				<a aria-label="Trigger HTTP 502: Bad Gateway" class="abandoned-card" href="/cgi/fail.py">
+					<span class="abandoned-code">502</span>
+					<strong>Bad Gateway</strong>
+					<span class="tiny-muted" style="font-size:.7rem;line-height:1.45">The existing test CGI exits
+						unsuccessfully.</span>
+					<span class="abandoned-action">Run failing CGI ↗</span>
+				</a>
+				<div class="abandoned-card">
+					<span class="abandoned-code">504</span>
+					<strong>Gateway Timeout</strong>
+					<span class="tiny-muted" style="font-size:.7rem;line-height:1.45">Needs a CGI script that exceeds
+						its execution deadline.</span>
+					<span class="abandoned-action">Slow-CGI test ↓</span>
+				</div>
+				<div class="abandoned-card">
+					<span class="abandoned-code">505</span>
+					<strong>HTTP Version Not Supported</strong>
+					<span class="tiny-muted" style="font-size:.7rem;line-height:1.45">Send a request using an
+						unsupported HTTP version.</span>
+					<span class="abandoned-action">Terminal test ↓</span>
+				</div>
+			</div>
+			<div class="error-live">
+				<div>
+					<span class="section-kicker">TRY IT FROM YOUR TERMINAL</span>
+					<h3>Some failures aren't ordinary web links.</h3>
+					<p>These commands test the real HTTP protocol handling. Run them with Webserv listening on
+						<code>127.0.0.1:8080</code>. No special C++ route is needed.
+					</p>
+					<p class="tiny-muted">For 403, run Webserv as a normal user and set
+						<code>chmod 000 www/private/secret.txt</code>. For 409, the upload directory must be writable;
+						use <code>rm www/uploads/meowcade_conflict_demo.txt</code> to reset the demo. Error 500 should
+						not be intentionally introduced into working server code.
+					</p>
+				</div>
+				<div style="min-width:0">
+					<p><strong>501 — Unsupported method</strong></p>
+					<pre
+						style="overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.74rem"><code>curl -i -X OPTIONS http://127.0.0.1:8080/</code></pre>
+					<p><strong>505 — Unsupported HTTP version</strong></p>
+					<pre
+						style="overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.74rem"><code>printf 'GET / HTTP/9.9\r\nHost: localhost\r\n\r\n' | nc 127.0.0.1 8080</code></pre>
+					<p><strong>408 — Incomplete HTTP request</strong></p>
+					<pre
+						style="overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.74rem"><code>python3 -c 'import socket,time; s=socket.create_connection(("127.0.0.1",8080)); s.sendall(b"GET / HTTP/1.1\r\nHost: localhost\r\n"); time.sleep(8); print(s.recv(4096).decode(errors="replace").splitlines()[0])'</code></pre>
+					<p class="tiny-muted">504 needs a deliberately slow CGI script; 500 needs a real internal failure.
+						Verify those separately with your tester rather than changing Webserv to force the status.</p>
+				</div>
+			</div>
+		</section>
+		<section class="section experiments-last">
+			<div class="feature-banner">
+				<div><span class="section-kicker">MORE TO EXPLORE</span>
+					<h2>Bonus features live next door!</h2>
+					<p>Cookies, C++ sessions, and Python/PHP CGI have a separate space for your evaluator.</p><a
+						class="btn btn-mint" href="bonus.html">Visit the Bonus Lab ↗</a>
+				</div>
+				<div aria-hidden="true" class="banner-badges"><span>🍪 COOKIE</span><span>⚙️ CGI</span></div>
+			</div>
+		</section>
+	</main>
+	<footer class="site-footer">
+		<div class="site-container footer-inner"><span>© 2026 MEOWCADE · MADE WITH CATS &amp;
+				C++98</span><span>HAND-DRAWN HTML + CSS · <a href="bonus.html">42 WEBSERV BONUS LAB</a></span></div>
+	</footer>
+</body>
+
+</html>

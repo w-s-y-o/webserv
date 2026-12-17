@@ -1,0 +1,99 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: sans-serif;
+}
+
+html, body {
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+    background: #D9D7F1;
+}
+
+.container {
+    width: 100%;
+    min-height: 100vh;
+    background: #D9D7F1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.banner {
+    width: 80%;
+    max-width: 1200px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: #fff;
+}
+
+.app-text {
+    width: 50%;
+}
+
+.app-text h1 {
+	color: #39334F;
+    font-size: 43px;
+    margin-bottom: 20px;
+}
+
+.app-text p {
+    font-size: 15px;
+    margin-bottom: 30px;
+    line-height: 25px;
+    color: #716B85;
+}
+
+.signup-btn {
+    display: inline-block;
+    text-decoration: none;
+    color: #fff;
+    border: 2px solid transparent;
+    border-radius: 20px;
+    background-image:
+        linear-gradient(#D9D7F1, #D9D7F1),
+        radial-gradient(circle at top left, #fd00da, #19d7f8);
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+}
+
+.signup-btn span {
+    display: block;
+    padding: 8px 22px;
+}
+
+.app-picture {
+    width: 50%;
+}
+
+.app-picture img {
+    display: block;
+    width: 100%;
+    max-width: 500px;
+    height: auto;
+    margin: auto;
+}
+
+@media (max-width: 700px) {
+    .banner {
+        flex-direction: column;
+        text-align: center;
+        gap: 40px;
+        padding: 50px 0;
+    }
+
+    .app-text,
+    .app-picture {
+        width: 100%;
+    }
+
+    .app-picture img {
+        max-width: 350px;
+    }
+}

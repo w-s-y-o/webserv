@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+	<meta charset="utf-8" />
+	<meta content="width=device-width, initial-scale=1" name="viewport" />
+	<meta content="Meowcade Register Your Cat — a cute cat playdate website powered by Webserv." name="description" />
+	<meta content="#fffaf0" name="theme-color" />
+	<title>Cat Photo Check-In | Meowcade</title>
+	<link href="style.css" rel="stylesheet" />
+</head>
+
+<body>
+	<div class="announcement">WELCOME TO THE MEOWCADE CAT CLUB <span>✳</span> PLAYDATES FOR LITTLE PAWS</div>
+	<div class="site-container">
+		<header class="site-header"><a aria-label="Meowcade homepage" class="brand" href="index.html">
+				<span class="brand-icon"><svg aria-hidden="true" viewbox="0 0 38 29">
+						<path d="M7 12 Q10 18 14 12 M24 12 Q28 18 31 12" fill="none" stroke="#372d42"
+							stroke-linecap="round" stroke-width="3"></path>
+						<path d="M17 20 L21 20 L19 23Z" fill="#372d42"></path>
+						<path d="M19 23 Q14 29 11 23 M19 23 Q24 29 27 23" fill="none" stroke="#372d42" stroke-width="2">
+						</path>
+					</svg></span>
+				<span><span class="brand-name">meow<i>cade</i>.</span><span class="brand-sub">check in · play · purr ·
+						home</span></span>
+			</a>
+			<nav aria-label="Main navigation">
+				<ul class="nav-list">
+					<li><a href="index.html">Home</a></li>
+					<li><a href="cats.html">Meet the Cats</a></li>
+					<li><a href="games.html">Play Zone</a></li>
+					<li><a href="experiments.html">Experiments</a></li>
+					<li><a class="nav-bonus" href="bonus.html">✦ BONUS LAB</a></li>
+				</ul>
+			</nav>
+		</header>
+	</div>
+	<main class="site-container">
+		<section class="page-hero pink-hero">
+			<div><span class="eyebrow">01 / CAT PHOTO CHECK-IN</span>
+				<h1>Show off your cat. Get a mystery nickname!</h1>
+				<p>Bring your cat to the Meowcade guest wall! Upload a cute photo, and our club will surprise your cat
+					with one of ten playful nicknames.</p>
+			</div>
+			<div class="page-hero-art"><img alt="Pixel-art orange cat greeting visitors" class="pixel-sprite pixel-hero"
+					decoding="async" height="205" src="/images/toto.png" width="205" /></div>
+		</section>
+		<section aria-labelledby="reg-title" class="register-layout simple-photo-layout">
+			<div class="form-card cat-photo-form-card">
+				<div class="form-header">
+					<span class="section-kicker">YOUR CAT'S GRAND ENTRANCE</span>
+					<h2 id="reg-title">One photo. One new nickname.</h2>
+					<p>Every visiting cat gets a surprise Meowcade name. No account, owner details, or long form needed.
+					</p>
+				</div>
+				<form action="/uploads/" class="cat-form" enctype="multipart/form-data" method="post">
+					<section aria-labelledby="photo-upload-title" class="photo-upload-card">
+						<div class="photo-upload-header">
+							<div aria-hidden="true" class="photo-upload-icon">
+								<svg viewbox="0 0 88 76" xmlns="http://www.w3.org/2000/svg">
+									<rect fill="#fffdf7" height="55" rx="11" stroke="#44394e" stroke-width="3.4"
+										width="72" x="8" y="13"></rect>
+									<path d="M18 52 L33 38 L44 47 L55 31 L70 53" fill="#b9e5d1" stroke="#44394e"
+										stroke-linejoin="round" stroke-width="3"></path>
+									<circle cx="29" cy="29" fill="#f7a9bd" r="6" stroke="#44394e" stroke-width="2.6">
+									</circle>
+									<path d="M45 8 L50 1 L55 8" fill="none" stroke="#44394e" stroke-linecap="round"
+										stroke-width="3"></path>
+								</svg>
+							</div>
+							<div>
+								<span class="section-kicker">PHOTO UPLOAD / REQUIRED</span>
+								<h3 id="photo-upload-title">Pick your cutest cat photo!</h3>
+								<p>Choose just one picture. We will handle the nickname surprise.</p>
+							</div>
+						</div>
+						<div class="photo-upload-picker">
+							<label for="cat-photo">Cat photo <span aria-hidden="true">*</span></label>
+							<input accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+								aria-describedby="photo-upload-help" id="cat-photo" name="file" required=""
+								type="file" />
+							<span class="field-help" id="photo-upload-help">JPG, PNG or WebP · maximum 512 KB · one cat
+								per check-in.</span>
+						</div>
+						<p class="photo-upload-tip"><strong>Surprise!</strong> An unused nickname will be chosen
+							randomly from our ten-name collection.</p>
+					</section>
+					<div class="form-actions simple-photo-actions">
+						<button class="btn btn-primary" type="submit">Check In &amp; Reveal My Nickname ↗</button>
+					</div>
+				</form>
+				<p class="integration-hint"><strong>How check-in works:</strong> Upload a photo, and Webserv assigns an
+					available nickname. After a successful check-in, you will be taken to <a
+						href="cats.html#our-guests"><strong>Our Guests</strong></a>.</p>
+			</div>
+			<aside class="registration-aside simple-photo-aside">
+				<div class="aside-card">
+					<span class="aside-mark">10</span>
+					<h3>Ten spots. Endless cuteness.</h3>
+					<p>Up to <strong>10 guest cats at a time</strong>. A checkout frees one spot and nickname for the
+						next kitty.</p>
+				</div>
+				<div class="aside-card light">
+					<h3>Playdate rules?</h3>
+					<ol class="steps-list">
+						<li><b>Check in</b> with a cat photo.</li>
+						<li><b>Get a nickname</b> picked at random.</li>
+						<li><b>Show off</b> on Our Guests.</li>
+						<li><b>Take Back Home</b> when playtime is over.</li>
+					</ol>
+				</div>
+				<div class="aside-card link-card">
+					<span class="section-kicker">NAME GENERATOR</span>
+					<h3>Who will your cat be?</h3>
+					<p>Biscuit, Waffles, Pickles, Tofu, Pumpkin, Pudding, Miso, Noodles, Muffin, or Boba?</p>
+					<p class="tiny-muted">Guest photos are saved in the uploads folder until they are checked out. No
+						database or accounts needed.</p>
+				</div>
+			</aside>
+		</section>
+	</main>
+	<footer class="site-footer">
+		<div class="site-container footer-inner"><span>© 2026 MEOWCADE · MADE WITH CATS &amp;
+				C++98</span><span>HAND-DRAWN HTML + CSS · <a href="bonus.html">42 WEBSERV BONUS LAB</a></span></div>
+	</footer>
+</body>
+<script>
+	const form = document.querySelector('.cat-form');
+
+	form.addEventListener('submit', async function (event) {
+		event.preventDefault();
+
+		const file = form.elements.file.files[0];
+
+		if (!file)
+			return;
+
+		if (file.size > 512 * 1024) {
+			alert('Please choose a photo smaller than 512 KB.');
+			return;
+		}
+
+		try {
+			const response = await fetch(form.action, {
+				method: 'POST',
+				body: new FormData(form)
+			});
+
+			if (response.status !== 201)
+				throw new Error('HTTP ' + response.status);
+
+			window.location.href = '/cats.html#our-guests';
+		} catch (error) {
+			alert('Upload failed: ' + error.message);
+		}
+	});
+</script>
+</html>

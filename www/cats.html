@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+	<meta charset="utf-8" />
+	<meta content="width=device-width, initial-scale=1" name="viewport" />
+	<meta content="Meowcade — a tiny cat playdate club, powered by a C++98 Webserv." name="description" />
+	<meta content="#fffaf0" name="theme-color" />
+	<title>Our Cats | Meowcade</title>
+	<link href="style.css" rel="stylesheet" />
+</head>
+
+<body>
+	<div class="announcement">WELCOME TO THE MEOWCADE CAT CLUB <span>✳</span> PLAYDATES FOR LITTLE PAWS</div>
+	<div class="site-container">
+		<header class="site-header">
+			<a aria-label="Meowcade homepage" class="brand" href="index.html">
+				<span class="brand-icon"><svg aria-hidden="true" viewbox="0 0 38 29">
+						<path d="M7 12 Q10 18 14 12 M24 12 Q28 18 31 12" fill="none" stroke="#372d42"
+							stroke-linecap="round" stroke-width="3"></path>
+						<path d="M17 20 L21 20 L19 23Z" fill="#372d42"></path>
+						<path d="M19 23 Q14 29 11 23 M19 23 Q24 29 27 23" fill="none" stroke="#372d42" stroke-width="2">
+						</path>
+					</svg></span>
+				<span><span class="brand-name">meow<i>cade</i>.</span><span class="brand-sub">check in · play · purr ·
+						home</span></span>
+			</a>
+			<nav aria-label="Main navigation">
+				<ul class="nav-list">
+					<li><a href="index.html">Home</a></li>
+					<li><a aria-current="page" href="cats.html">Meet the Cats</a></li>
+					<li><a href="games.html">Play Zone</a></li>
+					<li><a href="experiments.html">Experiments</a></li>
+					<li><a class="nav-bonus" href="bonus.html">✦ BONUS LAB</a></li>
+				</ul>
+			</nav>
+		</header>
+	</div>
+	<main class="site-container">
+		<section class="page-hero pink-hero">
+			<div><span class="eyebrow">PERMANENT RESIDENTS · ALWAYS HERE</span>
+				<h1>Our residents &amp; visiting friends.</h1>
+				<p>Cream, Dough, and Shadow live here. Guest cats visit for a playdate and go home with their humans
+					when playtime is over.</p>
+			</div>
+			<div class="page-hero-art"><img alt="Sleepy pixel-art cat" class="pixel-sprite pixel-hero" decoding="async"
+					height="205" src="/images/sleeping.png" width="205" /></div>
+		</section>
+		<section aria-label="Meet the three cats" class="section">
+			<div class="section-heading">
+				<div><span class="section-kicker">01 / OUR RESIDENTS</span>
+					<h2>Meet our forever roommates.</h2>
+				</div>
+				<p>These three live at Meowcade and never need to check in.</p>
+			</div>
+			<div class="cat-grid">
+				<article class="cat-card">
+					<div class="cat-portrait" style="--portrait-bg:#ffe1e8"><img alt="Cream, pixel-art cat"
+							class="pixel-sprite pixel-resident" decoding="async" height="212" src="/images/cream.png"
+							width="212" /></div>
+					<div class="cat-description">
+						<div class="cat-nametag">
+							<h2>Cream</h2><span class="pill">SLEEPY</span>
+						</div>
+						<p>Professional nap tester. Can fall asleep in under three seconds.</p>
+						<div class="cat-fact">FAVORITE THING: <strong>WARM BLANKETS</strong></div>
+					</div>
+				</article>
+				<article class="cat-card">
+					<div class="cat-portrait" style="--portrait-bg:#ffedbb"><img alt="Dough, pixel-art cat"
+							class="pixel-sprite pixel-resident" decoding="async" height="212" src="/images/dough.png"
+							width="212" /></div>
+					<div class="cat-description">
+						<div class="cat-nametag">
+							<h2>Dough</h2><span class="pill">CHAOS</span>
+						</div>
+						<p>Quiet observer. May or may not be planning to steal your keyboard.</p>
+						<div class="cat-fact">FAVORITE THING: <strong>CARDBOARD BOXES</strong></div>
+					</div>
+				</article>
+				<article class="cat-card">
+					<div class="cat-portrait" style="--portrait-bg:#e4def8"><img alt="Shadow, pixel-art cat"
+							class="pixel-sprite pixel-resident" decoding="async" height="212" src="/images/shadow.png"
+							width="212" /></div>
+					<div class="cat-description">
+						<div class="cat-nametag">
+							<h2>Shadow</h2><span class="pill">MYSTERY</span>
+						</div>
+						<p>Runs at full speed at 3 AM. Thinks every meal should include fish.</p>
+						<div class="cat-fact">FAVORITE THING: <strong>SNACKS &amp; GAMES</strong></div>
+					</div>
+				</article>
+			</div>
+			<div class="note-panel">OUR RESIDENTS VS. OUR GUESTS: Cream, Dough, and Shadow live here permanently.
+				Visitors join below with a photo and surprise nickname until checkout.</div>
+		</section>
+		<section aria-labelledby="guest-heading" class="section guest-section" id="our-guests">
+			<div class="section-heading">
+				<div>
+					<span class="section-kicker">02 / OUR GUESTS</span>
+					<h2 id="guest-heading">Today's guest stars!</h2>
+				</div>
+				<p>Our visiting cats get a surprise nickname and a moment in the spotlight. Only 10 can play here at
+					once.</p>
+			</div>
+			<div class="guest-toolbar">
+				<span class="tag tag-mint">10 GUEST SPOTS · PHOTOS + NICKNAMES</span>
+				<a class="btn btn-primary" href="register.html">Show off your cat ↗</a>
+			</div>
+			<!-- GUEST_CARDS_START: C++ replaces this section with the current uploads guest cards. -->
+			<div class="guest-grid" id="guest-cards">
+				<article class="guest-empty guest-empty-feature">
+					<div aria-hidden="true" class="guest-empty-icon">✳</div>
+					<h3>The guest wall is waiting!</h3>
+					<p>Be the first to check in. Upload a cat photo and discover your cat's mystery Meowcade nickname.
+					</p>
+					<a class="text-link" href="register.html">Register a guest ↗</a>
+				</article>
+			</div>
+			<!-- GUEST_CARDS_END -->
+		</section>
+		<section class="feature-banner">
+			<div><span class="section-kicker">✳ THINK YOU KNOW SHADOW?</span>
+				<h2>A little playtime goes a long way.</h2>
+				<p>While your cat makes friends, you can try our tiny CSS-only games.</p><a class="btn btn-mint"
+					href="games.html">Play the game ↗</a>
+			</div>
+			<div aria-hidden="true" class="banner-badges"><span>FISH?</span><span>MILK?</span><span>???</span></div>
+		</section>
+	</main>
+	<footer class="site-footer">
+		<div class="site-container footer-inner"><span>© 2026 MEOWCADE · MADE WITH CATS &amp;
+				C++98</span><span>HAND-DRAWN HTML + CSS · <a href="bonus.html">42 WEBSERV BONUS LAB</a></span></div>
+	</footer>
+	<script>
+		document.addEventListener('click', async function (event) {
+			const button = event.target.closest('button.guest-checkout');
+			if (!button || button.disabled)
+				return;
+
+			const photo = button.getAttribute('data-photo') || '';
+			if (!photo ||
+				/[\/\\\x00-\x1F\x7F]/.test(photo) ||
+				!/\.(jpg|jpeg|png)$/i.test(photo))
+				return;
+			if (!window.confirm('Take this cat back home?'))
+				return;
+
+			button.disabled = true;
+			try {
+				const response = await fetch('/uploads/' + photo, { method: 'DELETE' });
+				if (!response.ok) throw new Error('HTTP ' + response.status);
+				window.location.reload();
+			} catch (error) {
+				button.disabled = false;
+				window.alert('Checkout failed: ' + error.message);
+			}
+		});
+
+		document.addEventListener('DOMContentLoaded', async function () {
+			const container = document.getElementById('guest-cards');
+
+			try {
+				const response = await fetch('/cgi/cat_guests.py', {
+					cache: 'no-store'
+				});
+
+				if (!response.ok)
+					throw new Error('HTTP ' + response.status);
+
+				container.innerHTML = await response.text();
+			} catch (error) {
+				container.textContent = 'Unable to load guest cats.';
+			}
+		});
+	</script>
+</body>
+
+</html>

@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+	<meta charset="utf-8" />
+	<meta content="width=device-width, initial-scale=1" name="viewport" />
+	<meta content="Meowcade Play Zone — tiny cat games and evaluator missions for the 42 Webserv project."
+		name="description" />
+	<meta content="#fffaf0" name="theme-color" />
+	<title>Play Zone | Meowcade</title>
+	<link href="style.css" rel="stylesheet" />
+</head>
+
+<body>
+	<div class="announcement">WELCOME TO THE MEOWCADE CAT CLUB <span>✳</span> PLAYDATES FOR LITTLE PAWS</div>
+	<div class="site-container">
+		<header class="site-header">
+			<a aria-label="Meowcade homepage" class="brand" href="index.html">
+				<span class="brand-icon">
+					<svg aria-hidden="true" viewbox="0 0 38 29">
+						<path d="M7 12 Q10 18 14 12 M24 12 Q28 18 31 12" fill="none" stroke="#372d42"
+							stroke-linecap="round" stroke-width="3"></path>
+						<path d="M17 20 L21 20 L19 23Z" fill="#372d42"></path>
+						<path d="M19 23 Q14 29 11 23 M19 23 Q24 29 27 23" fill="none" stroke="#372d42" stroke-width="2">
+						</path>
+					</svg>
+				</span>
+				<span><span class="brand-name">meow<i>cade</i>.</span><span class="brand-sub">check in · play · purr ·
+						home</span></span>
+			</a>
+			<nav aria-label="Main navigation">
+				<ul class="nav-list">
+					<li><a href="index.html">Home</a></li>
+					<li><a href="cats.html">Meet the Cats</a></li>
+					<li><a aria-current="page" href="games.html">Play Zone</a></li>
+					<li><a href="experiments.html">Experiments</a></li>
+					<li><a class="nav-bonus" href="bonus.html">✦ BONUS LAB</a></li>
+				</ul>
+			</nav>
+		</header>
+	</div>
+	<main class="site-container">
+		<section class="page-hero yellow-hero">
+			<div>
+				<span class="eyebrow">THE MEOWCADE PLAY ZONE</span>
+				<h1>Play first. Evaluate after.</h1>
+				<p>A tiny warm-up game for Shadow, then a saveable evaluator quest across your Webserv features.</p>
+			</div>
+			<div class="page-hero-art">
+				<svg aria-label="Hand drawn game controller" role="img" viewbox="0 0 190 165">
+					<g stroke="#45354d" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"
+						transform="rotate(-9 95 82)">
+						<path
+							d="M57 57 Q34 56 27 80 L17 120 Q15 143 38 141 L67 116 L118 116 L153 141 Q175 144 172 120 L163 80 Q155 56 134 57Z"
+							fill="#c8b9f2"></path>
+						<path d="M57 77 L57 103 M44 90 L70 90" stroke-width="8"></path>
+						<circle cx="132" cy="87" fill="#f9acbe" r="8"></circle>
+						<circle cx="150" cy="103" fill="#fff0a2" r="8"></circle>
+						<path d="M88 88 L104 88" stroke-width="5"></path>
+					</g>
+					<path d="M89 39 L96 26 L102 39" fill="none" stroke="#45354d" stroke-width="3"></path>
+				</svg>
+			</div>
+		</section>
+		<section class="section mission-intro">
+			<span class="section-kicker">WARMING UP</span>
+			<h2>Before the mission, win Shadow over.</h2>
+			<p class="lead mission-intro-text">Start with one playful little check: a pure HTML + CSS mini-game. Then
+				continue to the real Webserv evaluation road map below.</p>
+		</section>
+		<section aria-label="Warm-up game" class="game-layout game-layout-single">
+			<article class="game-panel game-panel-wide">
+				<span class="section-kicker">GAME 01 / SNACK ATTACK</span>
+				<h2>What's Shadow' favorite snack?</h2>
+				<p class="lead">One answer makes her purr. The others get you a very judgmental stare.</p>
+				<div class="game-character">
+					<img alt="Shadow in pixel-art style" class="pixel-sprite pixel-game" decoding="async" height="215"
+						src="/images/shadow.png" width="215" />
+				</div>
+				<div class="game-play">
+					<input class="choice-radio" id="food-fish" name="food" type="radio" />
+					<input class="choice-radio" id="food-milk" name="food" type="radio" />
+					<input class="choice-radio" id="food-broccoli" name="food" type="radio" />
+					<div aria-label="Choose a favorite snack" class="choice-grid">
+						<label for="food-fish"><span aria-hidden="true" class="food-icon">🐟</span>Fish</label>
+						<label for="food-milk"><span aria-hidden="true" class="food-icon">🥛</span>Milk</label>
+						<label for="food-broccoli"><span aria-hidden="true" class="food-icon">🥦</span>Broccoli</label>
+					</div>
+					<div aria-live="polite" class="result-area">
+						<div class="game-feedback result-fish">PURRFECT! Shadow approves. You're officially a cat
+							expert.</div>
+						<div class="game-feedback try-again result-milk">Not quite! Shadow says: “Where's the fish?”
+						</div>
+						<div class="game-feedback try-again result-broccoli">A vegetable?! You have offended the cat
+							council.</div>
+					</div>
+				</div>
+				<p class="mini-note">✳ This mini-game works with CSS radio buttons, not JavaScript.</p>
+			</article>
+		</section>
+		<section aria-labelledby="mission-started" class="section quest-section">
+			<div class="quest-heading">
+				<div>
+					<span class="section-kicker">MISSION STARTED!</span>
+					<h2 id="mission-started">Follow the paw-print trail.</h2>
+					<p class="lead">22 evaluator missions. Mark each one after testing it, then follow the path all the
+						way to the bonus boss level.</p>
+				</div>
+				<div aria-label="Mission progress" class="quest-progress-board">
+					<div class="quest-progress-top"><span>YOUR PROGRESS</span><output aria-live="polite"
+							id="mission-count">0 / 22 complete</output></div>
+					<progress id="mission-progress" max="22" value="0">0 of 22 complete</progress>
+					<p class="quest-progress-caption" id="mission-status">Your checkpoints are saved in this browser.
+					</p>
+				</div>
+			</div>
+			<div class="quest-trail" id="mission-checklist">
+				<article class="quest-stop quest-left">
+					<div aria-hidden="true" class="quest-marker"><span>01</span></div>
+					<div class="quest-stage-card tint-pink">
+						<div class="quest-stage-top"><span class="quest-chapter">BOOT SEQUENCE</span><span
+								class="quest-stage-status" data-stage-progress="">0 / 3 cleared</span></div>
+						<h3>Boot &amp; static launch</h3>
+						<p class="quest-flavor">First steps</p>
+						<div class="quest-checks"><label class="quest-check"><input data-mission-id="config-startup"
+									type="checkbox" /><span>Configuration and server startup</span></label>
+							<label class="quest-check"><input data-mission-id="static-get" type="checkbox" /><span>Basic
+									GET and static website</span></label>
+							<label class="quest-check"><input data-mission-id="response-format"
+									type="checkbox" /><span>HTTP response format and headers</span></label>
+						</div>
+						<div class="quest-stage-footer"><a class="quest-shortcut" href="index.html">Visit Home <span
+									aria-hidden="true">↗</span></a></div>
+					</div>
+				</article>
+				<article class="quest-stop quest-right">
+					<div aria-hidden="true" class="quest-marker"><span>02</span></div>
+					<div class="quest-stage-card tint-yellow">
+						<div class="quest-stage-top"><span class="quest-chapter">ROUTE EXPLORER</span><span
+								class="quest-stage-status" data-stage-progress="">0 / 5 cleared</span></div>
+						<h3>Routing &amp; responses</h3>
+						<p class="quest-flavor">The crossroads</p>
+						<div class="quest-checks"><label class="quest-check"><input data-mission-id="url-validation"
+									type="checkbox" /><span>URL and path validation</span></label>
+							<label class="quest-check"><input data-mission-id="http-methods"
+									type="checkbox" /><span>HTTP methods</span></label>
+							<label class="quest-check"><input data-mission-id="request-headers"
+									type="checkbox" /><span>Request line and header validation</span></label>
+							<label class="quest-check"><input data-mission-id="error-pages"
+									type="checkbox" /><span>Error pages and status codes</span></label>
+							<label class="quest-check"><input data-mission-id="directories"
+									type="checkbox" /><span>Directories, index, autoindex and redirects</span></label>
+						</div>
+						<div class="quest-stage-footer"><a class="quest-shortcut" href="experiments.html">Explore HTTP
+								errors <span aria-hidden="true">↗</span></a></div>
+					</div>
+				</article>
+				<article class="quest-stop quest-left">
+					<div aria-hidden="true" class="quest-marker"><span>03</span></div>
+					<div class="quest-stage-card tint-mint">
+						<div class="quest-stage-top"><span class="quest-chapter">DATA QUEST</span><span
+								class="quest-stage-status" data-stage-progress="">0 / 4 cleared</span></div>
+						<h3>Requests, uploads &amp; CGI</h3>
+						<p class="quest-flavor">Through the tunnel</p>
+						<div class="quest-checks"><label class="quest-check"><input data-mission-id="request-body"
+									type="checkbox" /><span>Request body handling</span></label>
+							<label class="quest-check"><input data-mission-id="upload-post-delete"
+									type="checkbox" /><span>Upload, POST and DELETE</span></label>
+							<label class="quest-check"><input data-mission-id="cgi-basics" type="checkbox" /><span>CGI</span></label>
+						</div>
+						<div class="quest-stage-footer"><a class="quest-shortcut" href="register.html">Register a cat +
+								photo <span aria-hidden="true">↗</span></a></div>
+					</div>
+				</article>
+				<article class="quest-stop quest-right">
+					<div aria-hidden="true" class="quest-marker"><span>04</span></div>
+					<div class="quest-stage-card tint-lavender">
+						<div class="quest-stage-top"><span class="quest-chapter">SURVIVAL MODE</span><span
+								class="quest-stage-status" data-stage-progress="">0 / 6 cleared</span></div>
+						<h3>Connections &amp; resilience</h3>
+						<p class="quest-flavor">Weather the storm</p>
+						<div class="quest-checks">
+							<label class="quest-check"><input data-mission-id="connections"
+									type="checkbox" /><span>Connection handling</span></label>
+							<label class="quest-check"><input data-mission-id="nonblocking"
+									type="checkbox" /><span>Non-blocking I/O and event polling</span></label>
+							<label class="quest-check"><input data-mission-id="virtual-hosts"
+									type="checkbox" /><span>Multiple ports and virtual hosts</span></label>
+							<label class="quest-check"><input data-mission-id="stress"
+									type="checkbox" /><span>Resilience and stress testing</span></label>
+						</div>
+						<div class="quest-stage-footer"><span class="quest-shortcut quest-shortcut-note">Use your
+								terminal or tester for these checks</span></div>
+					</div>
+				</article>
+				<article class="quest-stop quest-left">
+					<div aria-hidden="true" class="quest-marker"><span>05</span></div>
+					<div class="quest-stage-card tint-paper">
+						<div class="quest-stage-top"><span class="quest-chapter">BOSS LEVEL</span><span
+								class="quest-stage-status" data-stage-progress="">0 / 4 cleared</span></div>
+						<h3>Bonus &amp; safety checks</h3>
+						<p class="quest-flavor">Final boss</p>
+						<div class="quest-checks"><label class="quest-check"><input data-mission-id="sessions"
+									type="checkbox" /><span>Cookies and session management</span></label>
+							<label class="quest-check"><input data-mission-id="multi-cgi"
+									type="checkbox" /><span>Multiple CGI interpreter types</span></label>
+						</div>
+						<div class="quest-stage-footer"><a class="quest-shortcut" href="bonus.html">Enter Bonus Lab
+								<span aria-hidden="true">↗</span></a></div>
+					</div>
+				</article>
+			</div>
+			<div class="quest-finish">
+				<div aria-hidden="true" class="quest-finish-icon">★</div>
+				<div>
+					<strong id="mission-finish-title">Finish line in sight!</strong>
+					<p id="mission-finish-note">Clear all missions to finish the evaluator quest.</p>
+				</div>
+				<button class="quest-reset" id="reset-missions" type="button">Reset checklist</button>
+			</div>
+		</section>
+	</main>
+	<footer class="site-footer">
+		<div class="site-container footer-inner"><span>© 2026 MEOWCADE · MADE WITH CATS &amp;
+				C++98</span><span>HAND-DRAWN ART · <a href="bonus.html">42 WEBSERV BONUS LAB</a></span></div>
+	</footer>
+	<script>
+		(function () {
+			"use strict";
+
+			var key = "meowcade-evaluator-missions-v1";
+			var board = document.getElementById("mission-checklist");
+			var checks = Array.prototype.slice.call(board.querySelectorAll('input[data-mission-id]'));
+			var count = document.getElementById("mission-count");
+			var progress = document.getElementById("mission-progress");
+			var status = document.getElementById("mission-status");
+			var finishTitle = document.getElementById("mission-finish-title");
+			var finishNote = document.getElementById("mission-finish-note");
+			var reset = document.getElementById("reset-missions");
+			var storageAvailable = true;
+
+			function save() {
+				if (!storageAvailable) return;
+				try {
+					var selected = checks.filter(function (input) { return input.checked; })
+						.map(function (input) { return input.getAttribute("data-mission-id"); });
+					localStorage.setItem(key, JSON.stringify(selected));
+				} catch (error) {
+					storageAvailable = false;
+					status.textContent = "Browser storage is unavailable; progress won't survive a refresh.";
+				}
+			}
+
+			function update() {
+				var complete = checks.filter(function (input) { return input.checked; }).length;
+				count.textContent = complete + " / " + checks.length + " complete";
+				progress.value = complete;
+				Array.prototype.forEach.call(board.querySelectorAll(".quest-stop"), function (stage) {
+					var stageChecks = Array.prototype.slice.call(stage.querySelectorAll('input[data-mission-id]'));
+					var done = stageChecks.filter(function (input) { return input.checked; }).length;
+					stage.classList.toggle("is-complete", done === stageChecks.length);
+					stage.classList.toggle("is-started", done > 0 && done < stageChecks.length);
+					stage.querySelector("[data-stage-progress]").textContent = done + " / " + stageChecks.length + " cleared";
+				});
+				if (complete === checks.length) {
+					finishTitle.textContent = "QUEST COMPLETE!";
+					finishNote.textContent = "Every Webserv mission has been checked. Great work!";
+					document.querySelector(".quest-finish").classList.add("is-complete");
+				} else {
+					finishTitle.textContent = "Finish line in sight!";
+					finishNote.textContent = "Clear all missions to finish the evaluator quest.";
+					document.querySelector(".quest-finish").classList.remove("is-complete");
+				}
+			}
+
+			try {
+				var saved = JSON.parse(localStorage.getItem(key) || "[]");
+				if (Array.isArray(saved)) {
+					checks.forEach(function (input) {
+						input.checked = saved.indexOf(input.getAttribute("data-mission-id")) !== -1;
+					});
+				}
+			} catch (error) {
+				storageAvailable = false;
+				status.textContent = "Browser storage is unavailable; progress won't survive a refresh.";
+			}
+
+			checks.forEach(function (input) {
+				input.addEventListener("change", function () { update(); save(); });
+			});
+			reset.addEventListener("click", function () {
+				checks.forEach(function (input) { input.checked = false; });
+				update();
+				save();
+			});
+			update();
+		}());
+	</script>
+</body>
+
+</html>

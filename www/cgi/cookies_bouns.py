@@ -1,0 +1,6 @@
+print("Content-Type: text/plain")
+print("Set-Cookie: user=Santa; Path=/")
+print("Set-Cookie: cat=Patu; Path=/")
+print("Set-Cookie: cookie=Chocolate; Path=/")
+print()
+print("Cookies baked!")
